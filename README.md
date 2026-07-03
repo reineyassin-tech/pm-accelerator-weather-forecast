@@ -42,7 +42,7 @@ process_data.py has to run first since everything else reads from the file it pr
 
 - Cleaning: No missing values in the raw data, but I capped outliers on temperature, precipitation, humidity, pressure, and wind using the IQR method so a couple of bad sensor readings wouldn't skew things.
 
-- EDA: I plotted temperature and precipitation over time for London specifically. (First pass at this I'd sorted the whole dataset — every country — by date and just plotted the first 50 rows, which basically jumped between cities and looked like noise. Caught that and fixed it to track one location properly, and you can actually see the seasonal curve now.)
+- EDA: I plotted temperature and precipitation over time for London specifically. (First pass at this I'd sorted the whole dataset every country by date and just plotted the first 50 rows, which basically jumped between cities and looked like noise. Caught that and fixed it to track one location properly, and you can actually see the seasonal curve now.)
 
 - Basic forecast: A 5-day moving average on temperature. MAE came out to 1.91°C, which honestly is a pretty solid baseline for something this simple.
 
@@ -50,11 +50,11 @@ process_data.py has to run first since everything else reads from the file it pr
 
 - ModelMAERandom Forest2.13°CLinear Regression5.32°CEnsemble3.32°C
 
-Random Forest did better on its own than the ensemble did — makes sense since temperature doesn't relate to these features in a straight line, so Linear Regression was dragging things down.
+Random Forest did better on its own than the ensemble did makes sense since temperature doesn't relate to these features in a straight line, so Linear Regression was dragging things down.
 
 - Feature importance: latitude mattered most (0.41), then humidity (0.26), pressure (0.20), longitude (0.10), cloud cover (0.03). Latitude basically stands in for climate zone, so this tracks.
 
-- Anomaly detection: Used z-scores to flag temperature readings more than 3 standard deviations out — catches the extreme heat/cold days in the data.
+- Anomaly detection: Used z-scores to flag temperature readings more than 3 standard deviations out  catches the extreme heat/cold days in the data.
 
 Air quality: Checked correlations between temperature, humidity, PM2.5, and CO to see how weather and air quality relate.
 
@@ -62,7 +62,7 @@ Spatial/climate patterns: Looked at country-level averages and monthly aggregate
 
 ## Takeaways
 
-Latitude beats every atmospheric variable I tested for predicting temperature — geography just matters more than day-to-day conditions.
+Latitude beats every atmospheric variable I tested for predicting temperature  geography just matters more than day-to-day conditions.
 A dumb moving average is a genuinely decent baseline here.
 Random Forest handling the non-linearity is why it beat both Linear Regression and the ensemble.
 
